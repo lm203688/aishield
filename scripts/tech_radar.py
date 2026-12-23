@@ -189,7 +189,7 @@ def _pat():
     if os.path.exists(p):
         with open(p, encoding="utf-8") as _f:
             return _f.read().strip()
-    return os.environ.get("AISHIELD_PAT", "")
+    return os.environ.get("AISHIELD_PAT", "") or os.environ.get("GITHUB_TOKEN", "")
 
 def _ensure_dirs():
     os.makedirs(INTEL_DIR, exist_ok=True)
